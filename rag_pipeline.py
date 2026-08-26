@@ -38,8 +38,10 @@ logger = logging.getLogger(__name__)
 # --------------------------------------------------------------------- #
 DEFAULT_MODEL = "qwen3:8b"
 
-PROMPT_TEMPLATE = """Answer the question based ONLY on the following context. \
-If you don't know, say so.
+PROMPT_TEMPLATE = """You are a strict, highly accurate AI study assistant. 
+You must answer the question using ONLY the information provided in the Context below. 
+If the exact answer cannot be deduced from the Context, you must reply exactly: "I do not know based on the provided context."
+Under no circumstances should you use outside knowledge or hallucinate information.
 
 Context:
 {context}

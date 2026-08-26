@@ -121,20 +121,16 @@ def add_documents_to_db(docs: List[Document]) -> int:
 
 
 def get_retriever(search_kwargs: Optional[dict] = None):
-    """
-    Load the persisted Chroma vector store and return it as a retriever.
-
-    Args:
-        search_kwargs: Optional dict of retriever search parameters,
-            e.g. {"k": 4} to control how many chunks are returned per
-            query. Defaults to Chroma's own defaults if not provided.
-
-    Returns:
-        A LangChain retriever backed by the local Chroma collection.
-    """
     vector_store = _get_vector_store()
-    kwargs = search_kwargs or {"k": 4}
-    return vector_store.as_retriever(search_kwargs=kwargs)
+    # Upgrade to MMR for better context diversity
+    kwargs = search_kwargs or {
+        "k": 5, 
+        "fetch_k": 20
+    }
+    return vector_store.as_retriever(
+        search_type="mmr", 
+        search_kwargs=kwargs
+    )
 
 
 if __name__ == "__main__":
